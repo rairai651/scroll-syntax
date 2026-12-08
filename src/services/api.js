@@ -30,3 +30,25 @@ export function fetchNotices() {
 export function fetchEvents() {
   return getJson("/events");
 }
+
+export function fetchCourses() {
+  return getJson("/courses");
+}
+
+export function fetchCourseById(id) {
+  return getJson(`/courses/${id}`);
+}
+
+export async function submitEnrollment(enrollment) {
+  const response = await fetch(`${API_URL}/enrollments`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(enrollment),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Enrollment failed with status ${response.status}`);
+  }
+
+  return response.json();
+}

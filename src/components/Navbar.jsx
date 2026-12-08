@@ -9,6 +9,7 @@ const navLinks = [
   { to: "/notices", label: "Notices" },
   { to: "/events", label: "Events" },
   { to: "/programs", label: "Programs" },
+  { to: "/courses", label: "Courses" },
   { to: "/contact", label: "Contact" },
 ];
 
