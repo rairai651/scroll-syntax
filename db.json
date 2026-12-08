@@ -1,0 +1,158 @@
+{
+  "notices": [
+    {
+      "id": "1",
+      "title": "Sample: Internship Application Deadline",
+      "description": "Sample notice: applications for the upcoming internship program close soon. This is practice content, not an official announcement.",
+      "category": "Internship",
+      "date": "2026-11-27",
+      "status": "Important"
+    },
+    {
+      "id": "2",
+      "title": "Sample: Weekly Learning Session Schedule Updated",
+      "description": "Sample notice: the weekly learning session has a new time slot. This is practice content, not an official announcement.",
+      "category": "Announcement",
+      "date": "2026-11-25",
+      "status": "Published"
+    },
+    {
+      "id": "3",
+      "title": "Sample: Web Development Workshop Registration",
+      "description": "Sample notice: registration is open for a beginner web development workshop. This is practice content.",
+      "category": "Training",
+      "date": "2026-11-22",
+      "status": "Published"
+    },
+    {
+      "id": "4",
+      "title": "Sample: Volunteer Recruitment Open",
+      "description": "Sample notice: volunteers are invited to join the community team. This is practice content, not a real vacancy.",
+      "category": "Recruitment",
+      "date": "2026-11-20",
+      "status": "Published"
+    },
+    {
+      "id": "5",
+      "title": "Sample: Portal Maintenance Window",
+      "description": "Sample notice: the portal may be unavailable for a short time during planned maintenance. This is practice content.",
+      "category": "General",
+      "date": "2026-11-18",
+      "status": "Important"
+    },
+    {
+      "id": "6",
+      "title": "Sample: Mentorship Program Applications Closed",
+      "description": "Sample notice: applications for the mentorship program have closed. This is practice content.",
+      "category": "Internship",
+      "date": "2026-11-14",
+      "status": "Closed"
+    },
+    {
+      "id": "7",
+      "title": "Sample: Community Meetup Recap Published",
+      "description": "Sample notice: a short recap of the last community meetup is now available. This is practice content.",
+      "category": "Announcement",
+      "date": "2026-11-10",
+      "status": "Published"
+    },
+    {
+      "id": "8",
+      "title": "Sample: Design Basics Training Materials Available",
+      "description": "Sample notice: slides and exercises from the design basics session can now be downloaded. This is practice content.",
+      "category": "Training",
+      "date": "2026-11-06",
+      "status": "Published"
+    },
+    {
+      "id": "9",
+      "title": "Sample: New Members Welcome Note",
+      "description": "Sample notice: a welcome message for new members joining this month. This is practice content.",
+      "category": "General",
+      "date": "2026-11-02",
+      "status": "Published"
+    },
+    {
+      "id": "10",
+      "title": "Sample: Team Lead Applications Open",
+      "description": "Sample notice: members can apply to lead a small project team. This is practice content, not a real vacancy.",
+      "category": "Recruitment",
+      "date": "2026-10-28",
+      "status": "Closed"
+    }
+  ],
+  "events": [
+    {
+      "id": "1",
+      "title": "Sample: YSSE Weekly Learning Session",
+      "description": "A sample learning session for members. This is practice content, not a real event.",
+      "category": "Learning",
+      "date": "2026-12-05",
+      "time": "08:00 PM",
+      "location": "Online"
+    },
+    {
+      "id": "2",
+      "title": "Sample: React and Tailwind Workshop",
+      "description": "A sample hands-on workshop about building interfaces. This is practice content, not a real event.",
+      "category": "Workshop",
+      "date": "2026-12-12",
+      "time": "03:00 PM",
+      "location": "[Placeholder venue]"
+    },
+    {
+      "id": "3",
+      "title": "Sample: Career Guidance Talk",
+      "description": "A sample talk about planning a tech career. This is practice content, not a real event.",
+      "category": "Career",
+      "date": "2026-12-19",
+      "time": "06:30 PM",
+      "location": "Online"
+    },
+    {
+      "id": "4",
+      "title": "Sample: Community Meetup",
+      "description": "A sample meetup for members to share projects. This is practice content, not a real event.",
+      "category": "Community",
+      "date": "2026-12-26",
+      "time": "05:00 PM",
+      "location": "[Placeholder venue]"
+    },
+    {
+      "id": "5",
+      "title": "Sample: New Year Planning Session",
+      "description": "A sample session to plan learning goals for the new year. This is practice content, not a real event.",
+      "category": "Learning",
+      "date": "2027-01-09",
+      "time": "07:00 PM",
+      "location": "Online"
+    },
+    {
+      "id": "6",
+      "title": "Sample: Orientation for New Interns",
+      "description": "A sample orientation that has already taken place. This is practice content, not a real event.",
+      "category": "Community",
+      "date": "2026-11-18",
+      "time": "04:00 PM",
+      "location": "Online"
+    },
+    {
+      "id": "7",
+      "title": "Sample: Portfolio Review Day",
+      "description": "A sample review day that has already taken place. This is practice content, not a real event.",
+      "category": "Career",
+      "date": "2026-11-05",
+      "time": "02:00 PM",
+      "location": "[Placeholder venue]"
+    },
+    {
+      "id": "8",
+      "title": "Sample: Introduction to APIs Workshop",
+      "description": "A sample workshop that has already taken place. This is practice content, not a real event.",
+      "category": "Workshop",
+      "date": "2026-10-24",
+      "time": "10:00 AM",
+      "location": "Online"
+    }
+  ]
+}

@@ -1,0 +1,299 @@
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+/* Dark mode is switched by a "dark" class on the layout wrapper */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Project theme: change the look of the whole site from here */
+@theme {
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #0f4c5c;
+  --color-ink-soft: #0b3a47;
+  --color-ink-deep: #061f27;
+  --color-cream: #f2faf6;
+  --color-mint: #b8f5d0;
+  --color-leaf: #34d399;
+  --color-sky: #7dd3fc;
+  --color-coral: #ff7a59;
+  --color-sun: #ffc857;
+
+  --animate-page-in: page-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-route-bar: route-bar 0.9s ease-out both;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-blob: blob 20s ease-in-out infinite;
+
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      transform: translateY(28px) scale(0.985);
+      filter: blur(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+  }
+
+  @keyframes route-bar {
+    0% {
+      transform: scaleX(0);
+      opacity: 1;
+    }
+    70% {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+    100% {
+      transform: scaleX(1);
+      opacity: 0;
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+
+  @keyframes blob {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+    33% {
+      transform: translate(40px, -30px) scale(1.1);
+    }
+    66% {
+      transform: translate(-30px, 40px) scale(0.95);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .font-display {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Respect the "reduce motion" system setting */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    translate: none !important;
+    scale: none !important;
+  }
+}
+
+/* CODER-START: footer illustration, one 10 second loop:
+   asleep -> jolts awake -> types -> nods off again */
+
+@keyframes coder-head {
+  0%, 33% { transform: rotate(15deg); }
+  35% { transform: rotate(-12deg) translateY(-4px); }
+  39% { transform: rotate(-3deg); }
+  50% { transform: rotate(-5deg); }
+  62% { transform: rotate(-2deg); }
+  74% { transform: rotate(-4deg); }
+  80% { transform: rotate(6deg); }
+  85% { transform: rotate(10deg); }
+  88%, 100% { transform: rotate(15deg); }
+}
+
+@keyframes coder-jolt {
+  0%, 33% { transform: translateY(0); }
+  35% { transform: translateY(-10px); }
+  38% { transform: translateY(2px); }
+  40%, 100% { transform: translateY(0); }
+}
+
+@keyframes coder-eyes-open {
+  0%, 34% { opacity: 0; }
+  35%, 78% { opacity: 1; }
+  80%, 100% { opacity: 0; }
+}
+
+@keyframes coder-eyes-closed {
+  0%, 34% { opacity: 1; }
+  35%, 78% { opacity: 0; }
+  80%, 100% { opacity: 1; }
+}
+
+@keyframes coder-typing-visible {
+  0%, 38% { opacity: 0; }
+  40%, 76% { opacity: 1; }
+  78%, 100% { opacity: 0; }
+}
+
+@keyframes coder-rest-visible {
+  0%, 38% { opacity: 1; }
+  40%, 76% { opacity: 0; }
+  78%, 100% { opacity: 1; }
+}
+
+@keyframes coder-tap {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes coder-zs-visible {
+  0%, 32% { opacity: 1; }
+  35%, 78% { opacity: 0; }
+  82%, 100% { opacity: 1; }
+}
+
+@keyframes coder-zfloat {
+  0% { transform: translate(0, 0) scale(0.7); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translate(20px, -48px) scale(1.2); opacity: 0; }
+}
+
+@keyframes coder-burst {
+  0%, 34% { opacity: 0; transform: scale(0.6); }
+  37% { opacity: 1; transform: scale(1); }
+  43%, 100% { opacity: 0; transform: scale(1.15); }
+}
+
+@keyframes coder-breathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.025); }
+}
+
+.coder-all {
+  animation: coder-jolt 10s ease-in-out infinite;
+}
+
+.coder-head {
+  animation: coder-head 10s ease-in-out infinite;
+}
+
+.coder-eyes-open {
+  opacity: 0;
+  animation: coder-eyes-open 10s linear infinite;
+}
+
+.coder-eyes-closed {
+  animation: coder-eyes-closed 10s linear infinite;
+}
+
+.coder-typing {
+  opacity: 0;
+  animation: coder-typing-visible 10s linear infinite;
+}
+
+.coder-rest {
+  animation: coder-rest-visible 10s linear infinite;
+}
+
+.coder-tap {
+  animation: coder-tap 0.3s ease-in-out infinite;
+}
+
+.coder-tap-b {
+  animation-delay: 0.15s;
+}
+
+.coder-zs {
+  animation: coder-zs-visible 10s linear infinite;
+}
+
+.coder-z {
+  opacity: 0.9;
+  animation: coder-zfloat 3s ease-out infinite;
+}
+
+.coder-z-b {
+  animation-delay: 1s;
+}
+
+.coder-z-c {
+  animation-delay: 2s;
+}
+
+.coder-burst {
+  opacity: 0;
+  animation: coder-burst 10s ease-out infinite;
+}
+
+.coder-breathe {
+  animation: coder-breathe 3.5s ease-in-out infinite;
+}
+
+/* CODER-END */
+
+/* SHAKE-START */
+@theme {
+  --animate-shake: shake 0.5s ease;
+
+  @keyframes shake {
+    10%,
+    90% {
+      transform: translateX(-2px);
+    }
+    20%,
+    80% {
+      transform: translateX(4px);
+    }
+    30%,
+    50%,
+    70% {
+      transform: translateX(-8px);
+    }
+    40%,
+    60% {
+      transform: translateX(8px);
+    }
+  }
+}
+/* SHAKE-END */
+
+/* BUCKET-START */
+@theme {
+  --animate-page-in: page-in-soft 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes page-in-soft {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@keyframes ball-drop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% - 70px)) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+/* BUCKET-END */
