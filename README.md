@@ -1,87 +1,88 @@
-# YSSE Main Portal (React + Tailwind CSS)
+# YSSE Main Portal — Course & Program System (Week 10)
 
-A responsive multi-page website for the future YSSE Main Portal, built as the Week 8 internship assignment. It upgrades the Week 7 React Router portal by replacing the hand-written CSS with Tailwind CSS utility classes, keeping all the existing routing, search, filtering and form functionality.
+A responsive React and Tailwind CSS web application built for the **Youth School for Social Entrepreneurs (YSSE)** Main Portal assignment. It features a dynamic Course & Program System where visitors can browse and filter sample courses, inspect detailed syllabi, and apply through a validated multi-field enrollment workflow.
 
-> All notices, programs, events and about-page content are **sample data** for demonstration only. They are not real YSSE announcements, programs, events or statistics.
+> **Disclaimer:** All courses, cohorts, schedules, and enrollment submissions in this application are sample frontend demonstration data and do not represent official live YSSE programs or backend submissions.
 
-## Features
+---
 
-- Pages: Home, About, Notices, Programs, Program Details, Contact and a custom 404 page
-- Client-side routing with React Router DOM and a shared layout (`Outlet`)
-- Responsive navbar with active link states and a mobile menu
-- Home page with hero, About preview, Programs, Latest Notices, Upcoming Events, call to action and footer
-- Notices page with search, category filters, sorting and an empty state
-- Programs page with category filters, and a dynamic Program Details page (`/programs/:id`) with a not-found message
-- Contact form with controlled inputs, validation, error messages and a success message (frontend only: nothing is sent or stored)
-- Light and dark mode, subtle scroll and page-transition animations, a scroll progress bar and a back-to-top button
+## Key Features
 
-## Technologies Used
+- **Course Listing (`/courses`):**
+  - Renders 8 structured sample courses dynamically using reusable `CourseCard` and `CourseGrid` components.
+  - Real-time search by course title, description, or topic (`SearchBar`).
+  - Multi-criteria filtering by **Category** and **Difficulty Level** (`CourseFilter`) with one-click **Reset Filters** and empty-state feedback.
+  - Optional interactive **Featured Deck** (`StackSlider`) toggle.
+- **Dynamic Course Details (`/courses/:id`):**
+  - Uses React Router `useParams()` to fetch and render course-specific banners, overview, learning objectives, numbered curriculum modules, prerequisites, and cohort schedule metadata.
+  - Handles invalid or unknown course IDs gracefully with a Not-Found state and `Back to Courses` link.
+- **Course Enrollment Page & Controlled Form (`/courses/:id/enroll`):**
+  - Automatically pre-selects the chosen course from the route parameter while allowing selection across open courses.
+  - Controlled inputs (`useState`, `onChange`, `onBlur`, `onSubmit`) for Full Name, Email Address, Phone Number, Institution/University, Current Education Level, Course Selection, Motivation (min 25 chars with live counter), and Relevant Experience (optional).
+  - Client-side validation with field-level error feedback (`FormInput`, `FormError`) and a **Reset / Clear Form** action.
+- **Enrollment Confirmation (`/enrollment-success`):**
+  - Displays a mock confirmation reference ID, selected course summary, full applicant summary, frontend-demo disclaimer, and navigation back to the course catalog.
+- **Morph Navbar & Dark Mode Backdrop:**
+  - Floating dark pill navigation bar with spring-gliding active highlights, cross-blurring dropdown panels, and an interactive day/night room switch (`SideBSwitch`) paired with a `LetterGlitch` dark mode backdrop.
 
-- React (Vite)
-- React Router DOM
-- Tailwind CSS v4 (with the `@tailwindcss/vite` plugin)
-- JavaScript (JSX)
+---
 
-## Tailwind CSS Notes
+## Technology Stack
 
-- Tailwind is loaded in `src/index.css` with `@import "tailwindcss";`
-- The project theme (colours, fonts and animations) is defined in the `@theme` block of `src/index.css`
-- Layouts use Flexbox and Grid utilities; responsiveness uses the `sm:`, `md:` and `lg:` prefixes
-- Hover, focus and dark-mode styles use the `hover:`, `focus:` and `dark:` variants
-- Shared components (Button, Badge, cards, section headings) keep the styling consistent across pages
+- **Frontend:** React 19, Vite 8, React Router DOM 7
+- **Styling & Motion:** Tailwind CSS 4, GSAP
+- **Mock REST API:** JSON Server (`db.json`) with automatic local dataset fallback (`src/data/courses.js`)
 
-## Installation and Running
-
-1. Clone the repository:
-   ```
-   git clone https://github.com/rairai651/react-tailwind-portal.git
-   ```
-2. Go into the project folder:
-   ```
-   cd react-tailwind-portal
-   ```
-3. Install dependencies:
-   ```
-   npm install
-   ```
-4. Start the development server:
-   ```
-   npm run dev
-   ```
-5. Open the local address shown in the terminal (usually http://localhost:5173).
-
-To check a production build, run `npm run build`.
+---
 
 ## Project Structure
 
-```
+```text
 src/
-├── assets/       hero image
-├── components/   Navbar, Footer, Button, Badge, Icon, IconBadge, PageHeader,
-│                 SectionHeading, Band, ProgramCard, NoticeCard, EventCard,
-│                 FilterChip, EmptyState, ProgramArt, Reveal, Backdrop,
-│                 ScrollProgress, BackToTop
-├── data/         programs.js, notices.js, events.js, about.js
-├── hooks/        useInView.js
-├── layouts/      MainLayout.jsx
-├── pages/        Home, About, Notices, Programs, ProgramDetails, Contact, NotFound
-├── App.jsx       route definitions
-├── index.css     Tailwind import and theme
-└── main.jsx      entry point with BrowserRouter
-```
+├── components/
+│   ├── CourseCard.jsx        # Reusable course card with image, badges, metadata & actions
+│   ├── CourseGrid.jsx        # Responsive grid & empty/no-results states
+│   ├── CourseFilter.jsx      # Combined category, difficulty level & reset controls
+│   ├── SearchBar.jsx         # Controlled search input
+│   ├── EnrollmentForm.jsx    # Controlled 8-field form with client-side validation
+│   ├── FormInput.jsx         # Reusable input/select/textarea wrapper
+│   ├── FormError.jsx         # Field-level validation error display
+│   ├── Navbar.jsx            # Morphing pill navigation bar
+│   └── Backdrop.jsx          # Day/night ambient & LetterGlitch background
+├── data/
+│   └── courses.js            # 8 structured sample courses (fallback dataset)
+├── hooks/
+│   └── useCourses.js         # Course fetching state hook
+├── pages/
+│   ├── Courses.jsx           # Course listing page (/courses)
+│   ├── CourseDetails.jsx     # Dynamic course details page (/courses/:id)
+│   ├── Enrollment.jsx        # Dedicated enrollment page (/courses/:id/enroll)
+│   └── EnrollmentSuccess.jsx # Confirmation summary page (/enrollment-success)
+├── services/
+│   └── courseApi.js          # Fetch API layer with JSON Server + fallback support
+└── App.jsx                   # Route definitions
 
-## Routes
 
-| Page | Route |
-| --- | --- |
-| Home | `/` |
-| About | `/about` |
-| Notices | `/notices` |
-| Programs | `/programs` |
-| Program Details | `/programs/:id` |
-| Contact | `/contact` |
-| Not Found | `*` |
+## Installation & Setup
 
-## Author
+1. Clone the repository and install dependencies:
 
-Raisha Afroz, YSSE Internship, Week 8
+       git clone <your-github-repo-url>
+       cd ysse-main-portal-week9
+       npm install
+
+2. (Optional) Start the Mock REST API (JSON Server on port 3000):
+
+       npm run api
+
+   If JSON Server is not running, the app automatically falls back to `src/data/courses.js` so all 8 courses still load cleanly.
+
+3. Start the Vite development server:
+
+       npm run dev
+
+   Open `http://localhost:5173/courses` in your browser.
+
+4. Build for production:
+
+       npm run build

@@ -8,6 +8,8 @@ import Programs from "./pages/Programs";
 import ProgramDetails from "./pages/ProgramDetails";
 import Courses from "./pages/Courses";
 import CourseDetails from "./pages/CourseDetails";
+import Enrollment from "./pages/Enrollment";
+import EnrollmentSuccess from "./pages/EnrollmentSuccess";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 
@@ -23,6 +25,8 @@ function App() {
         <Route path="programs/:id" element={<ProgramDetails />} />
         <Route path="courses" element={<Courses />} />
         <Route path="courses/:id" element={<CourseDetails />} />
+        <Route path="courses/:id/enroll" element={<Enrollment />} />
+        <Route path="enrollment-success" element={<EnrollmentSuccess />} />
         <Route path="contact" element={<Contact />} />
         <Route path="*" element={<NotFound />} />
       </Route>

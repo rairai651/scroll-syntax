@@ -1,5 +1,5 @@
-// SAMPLE DATA ONLY: these are not officially available YSSE programs.
-const courses = [
+// Sample demonstration course dataset synced with db.json for the YSSE Portal Week 10 assignment
+export const SAMPLE_COURSES = [
   {
     "id": "1",
     "title": "Sample: Web Development Fundamentals",
@@ -7,7 +7,7 @@ const courses = [
     "category": "Technology",
     "duration": "8 Weeks",
     "level": "Beginner",
-    "image": "",
+    "image": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80",
     "enrollmentStatus": "Open",
     "overview": "This sample introductory course guides learners from writing their first HTML document to styling responsive layouts and adding dynamic browser interactions with JavaScript. All course details are demonstration content only.",
     "objectives": [
@@ -39,7 +39,7 @@ const courses = [
     "category": "Technology",
     "duration": "10 Weeks",
     "level": "Intermediate",
-    "image": "",
+    "image": "https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=1000&q=80",
     "enrollmentStatus": "Open",
     "overview": "Designed for learners who already know JavaScript basics, this sample course covers reusable React components, client-side routing, controlled forms, and asynchronous data fetching with the Fetch API.",
     "objectives": [
@@ -71,7 +71,7 @@ const courses = [
     "category": "Design",
     "duration": "6 Weeks",
     "level": "Beginner",
-    "image": "",
+    "image": "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=1000&q=80",
     "enrollmentStatus": "Open",
     "overview": "Explore how thoughtful visual hierarchy, typography, and usability testing transform ideas into intuitive digital experiences. This is sample content for demonstration only.",
     "objectives": [
@@ -102,7 +102,7 @@ const courses = [
     "category": "Leadership",
     "duration": "6 Weeks",
     "level": "Beginner",
-    "image": "",
+    "image": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80",
     "enrollmentStatus": "Closing Soon",
     "overview": "A practical sample program focused on leading volunteer teams, running structured meetings, and motivating peers toward shared community goals.",
     "objectives": [
@@ -133,7 +133,7 @@ const courses = [
     "category": "Career Development",
     "duration": "4 Weeks",
     "level": "Beginner",
-    "image": "",
+    "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80",
     "enrollmentStatus": "Open",
     "overview": "Bridge the gap between academic coursework and internship applications with structured portfolio reviews, mock interviews, and communication drills.",
     "objectives": [
@@ -164,7 +164,7 @@ const courses = [
     "category": "Entrepreneurship",
     "duration": "8 Weeks",
     "level": "Intermediate",
-    "image": "",
+    "image": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1000&q=80",
     "enrollmentStatus": "Open",
     "overview": "Learn how early-stage founders test assumptions, validate problem-solution fit, and build sustainable business models around social impact.",
     "objectives": [
@@ -196,7 +196,7 @@ const courses = [
     "category": "Data & Analytics",
     "duration": "8 Weeks",
     "level": "Intermediate",
-    "image": "",
+    "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80",
     "enrollmentStatus": "Open",
     "overview": "Build practical data literacy by learning how to inspect messy CSV datasets, compute summary metrics, and present actionable insights visually.",
     "objectives": [
@@ -227,7 +227,7 @@ const courses = [
     "category": "Technology",
     "duration": "12 Weeks",
     "level": "Advanced",
-    "image": "",
+    "image": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=80",
     "enrollmentStatus": "Closed",
     "overview": "An advanced sample engineering track covering backend service architecture, relational data modeling, API security, and performance optimization.",
     "objectives": [
@@ -253,4 +253,4 @@ const courses = [
   }
 ];
 
-export default courses;
+export default SAMPLE_COURSES;

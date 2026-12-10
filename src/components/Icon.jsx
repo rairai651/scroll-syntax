@@ -129,6 +129,7 @@ const icons = {
   "arrow-right": <path d="M5 12h14M12 5l7 7-7 7" />,
   "arrow-left": <path d="M19 12H5M12 19l-7-7 7-7" />,
   "arrow-up": <path d="M12 19V5M5 12l7-7 7 7" />,
+  "arrow-down": <path d="M12 5v14M19 12l-7 7-7-7" />,
   "check-circle": (
     <>
       <circle cx="12" cy="12" r="10" />

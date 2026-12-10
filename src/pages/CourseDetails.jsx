@@ -1,191 +1,245 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { fetchCourseById } from "../services/api";
-import EnrollmentModal from "../components/EnrollmentModal";
+import { fetchCourseById } from "../services/courseApi";
+import useCourses from "../hooks/useCourses";
+import UnfurlEnrollmentModal from "../components/UnfurlEnrollmentModal";
 
-function CourseDetails() {
+const statusBadgeStyles = {
+  Open: "border-emerald-400/40 bg-emerald-500/20 text-emerald-200",
+  "Closing Soon": "border-amber-400/40 bg-amber-500/20 text-amber-200",
+  Closed: "border-rose-400/40 bg-rose-500/20 text-rose-200",
+};
+
+function CourseDetails({ autoOpenEnroll = false }) {
   const { id } = useParams();
+  const { courses } = useCourses();
   const [course, setCourse] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-  const [enrollOpen, setEnrollOpen] = useState(false);
+  const [imgFailed, setImgFailed] = useState(false);
+  const [enrollOpen, setEnrollOpen] = useState(Boolean(autoOpenEnroll));
 
   useEffect(() => {
-    let active = true;
-    setLoading(true);
-    setError("");
+    setEnrollOpen(Boolean(autoOpenEnroll));
+  }, [autoOpenEnroll, id]);
 
-    fetchCourseById(id)
-      .then((data) => {
-        if (active) setCourse(data);
+  useEffect(() => {
+    const controller = new AbortController();
+    setLoading(true);
+    setImgFailed(false);
+
+    fetchCourseById(id, controller.signal)
+      .then((found) => {
+        setCourse(found);
+        setLoading(false);
       })
       .catch((err) => {
-        if (active) setError(err.message || "Failed to load course details.");
-      })
-      .finally(() => {
-        if (active) setLoading(false);
+        if (err?.name === "AbortError") return;
+        setCourse(null);
+        setLoading(false);
       });
 
-    return () => {
-      active = false;
-    };
+    return () => controller.abort();
   }, [id]);
 
   if (loading) {
     return (
-      <section className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
-        <div className="h-8 w-40 animate-pulse rounded-lg bg-ink/10 dark:bg-white/10" />
-        <div className="mt-6 h-64 animate-pulse rounded-2xl bg-ink/[0.05] dark:bg-white/[0.04]" />
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <div className="h-80 animate-pulse rounded-3xl border border-ink/10 bg-white dark:border-mint/15 dark:bg-[#09232c]" />
       </section>
     );
   }
 
-  if (error || !course) {
+  if (!course) {
     return (
       <section className="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6">
-        <h1 className="font-display text-2xl text-ink dark:text-white">
-          Course Not Found
-        </h1>
-        <p className="mt-2 text-sm text-ink/70 dark:text-cream/70">
-          {error || "We could not find the course you requested."}
-        </p>
-        <Link
-          to="/courses"
-          className="mt-6 inline-block rounded-xl bg-ink px-5 py-2.5 text-sm font-medium text-mint dark:bg-mint dark:text-ink-deep"
-        >
-          Back to Courses
-        </Link>
+        <div className="rounded-3xl border border-ink/12 bg-white p-10 shadow-sm dark:border-mint/15 dark:bg-[#09232c]">
+          <span className="inline-block rounded-full bg-rose-500/15 px-3.5 py-1 text-xs font-semibold text-rose-700 dark:text-rose-300">
+            Course ID “{id}” Not Found
+          </span>
+          <h1 className="mt-4 font-display text-2xl font-bold text-ink sm:text-3xl dark:text-white">
+            We couldn’t find that course
+          </h1>
+          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-ink/75 dark:text-cream/80">
+            The course link may be outdated or the course ID does not exist in
+            our sample catalog.
+          </p>
+          <Link
+            to="/courses"
+            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-ink px-5 py-3 text-sm font-semibold text-mint transition-opacity hover:opacity-90 dark:bg-mint dark:text-ink-deep"
+          >
+            ← Back to Courses
+          </Link>
+        </div>
       </section>
     );
   }
 
   const isClosed = course.enrollmentStatus === "Closed";
+  const badgeStyle =
+    statusBadgeStyles[course.enrollmentStatus] ||
+    "border-white/25 bg-white/10 text-white";
 
   return (
-    <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
-      <Link
-        to="/courses"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-ink/70 hover:text-ink dark:text-cream/70 dark:hover:text-white"
-      >
-        ← Back to all courses
-      </Link>
+    <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+      {/* Top Back Navigation */}
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <Link
+          to="/courses"
+          className="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white px-4 py-2 text-xs font-semibold text-ink shadow-xs transition-colors hover:bg-ink/5 dark:border-white/15 dark:bg-[#09232c] dark:text-cream dark:hover:border-mint/40"
+        >
+          <span>←</span>
+          <span>Back to Courses</span>
+        </Link>
 
-      <div className="mt-6 rounded-2xl border border-ink/10 bg-white p-6 sm:p-8 dark:border-white/10 dark:bg-white/[0.03]">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full bg-ink/[0.06] px-3 py-1 text-xs font-medium text-ink dark:bg-white/10 dark:text-cream">
-            {course.category}
-          </span>
-          <span className="rounded-full border border-ink/15 px-3 py-1 text-xs text-ink/75 dark:border-white/15 dark:text-cream/75">
-            {course.level}
-          </span>
-          <span className="rounded-full border border-ink/15 px-3 py-1 text-xs text-ink/75 dark:border-white/15 dark:text-cream/75">
-            {course.duration}
-          </span>
-          <span className="rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300">
-            {course.enrollmentStatus}
-          </span>
-        </div>
+        <span className="text-xs font-medium text-ink/60 dark:text-cream/65">
+          Course ID: #{course.id} · Sample Demonstration Track
+        </span>
+      </div>
 
-        <h1 className="mt-4 font-display text-3xl text-ink sm:text-4xl dark:text-white">
-          {course.title}
-        </h1>
-        <p className="mt-3 text-base leading-relaxed text-ink/75 dark:text-cream/75">
-          {course.description}
-        </p>
-
-        <div className="mt-8 grid gap-8 lg:grid-cols-3">
-          <div className="space-y-8 lg:col-span-2">
-            <div>
-              <h2 className="font-display text-xl text-ink dark:text-white">
-                Course Overview
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-ink/80 dark:text-cream/80">
-                {course.overview}
-              </p>
-            </div>
-
-            {Array.isArray(course.objectives) && course.objectives.length > 0 && (
-              <div>
-                <h2 className="font-display text-xl text-ink dark:text-white">
-                  What You Will Learn
-                </h2>
-                <ul className="mt-3 space-y-2 text-sm text-ink/80 dark:text-cream/80">
-                  {course.objectives.map((obj, idx) => (
-                    <li key={idx} className="flex items-start gap-2.5">
-                      <span className="mt-0.5 font-bold text-emerald-600 dark:text-mint">
-                        ✓
-                      </span>
-                      <span>{obj}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {Array.isArray(course.curriculum) && course.curriculum.length > 0 && (
-              <div>
-                <h2 className="font-display text-xl text-ink dark:text-white">
-                  Curriculum Outline
-                </h2>
-                <ol className="mt-3 space-y-2.5">
-                  {course.curriculum.map((mod, idx) => (
-                    <li
-                      key={idx}
-                      className="rounded-xl border border-ink/10 bg-ink/[0.02] px-4 py-3 text-sm text-ink dark:border-white/10 dark:bg-white/[0.02] dark:text-cream"
-                    >
-                      {mod}
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            )}
-
-            {course.prerequisites && (
-              <div>
-                <h2 className="font-display text-xl text-ink dark:text-white">
-                  Prerequisites
-                </h2>
-                <p className="mt-2 text-sm text-ink/80 dark:text-cream/80">
-                  {course.prerequisites}
-                </p>
-              </div>
-            )}
+      {/* Hero Banner with Course Image */}
+      <div className="relative overflow-hidden rounded-3xl border border-ink/12 bg-gradient-to-br from-[#081c24] via-[#0f4c5c] to-[#06151c] text-white shadow-xl dark:border-mint/20">
+        {course.image && !imgFailed && (
+          <img
+            src={course.image}
+            alt={course.title}
+            onError={() => setImgFailed(true)}
+            className="absolute inset-0 h-full w-full object-cover opacity-30 mix-blend-luminosity"
+          />
+        )}
+        <div className="relative z-10 p-6 sm:p-10">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="rounded-full border border-mint/35 bg-mint/15 px-3.5 py-1 text-xs font-semibold text-mint">
+              {course.category}
+            </span>
+            <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-white">
+              {course.level}
+            </span>
+            <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-white">
+              {course.duration}
+            </span>
+            <span
+              className={`rounded-full border px-3 py-1 text-xs font-bold ${badgeStyle}`}
+            >
+              {course.enrollmentStatus}
+            </span>
           </div>
 
-          {/* Sidebar */}
-          <aside className="h-fit rounded-2xl border border-ink/10 bg-ink/[0.02] p-5 dark:border-white/10 dark:bg-white/[0.03]">
-            <h2 className="font-display text-lg text-ink dark:text-white">
-              Enrollment Information
+          <h1 className="mt-4 max-w-3xl font-display text-2xl font-bold leading-tight text-white sm:text-4xl">
+            {course.title}
+          </h1>
+
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-emerald-50/85 sm:text-base">
+            {course.description}
+          </p>
+        </div>
+      </div>
+
+      {/* Main Content + Enrollment Information Sidebar */}
+      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
+        {/* Left 8 Columns */}
+        <div className="space-y-6 lg:col-span-8">
+          <div className="rounded-2xl border border-ink/12 bg-white p-6 shadow-xs sm:p-7 dark:border-mint/15 dark:bg-[#09232c]">
+            <h2 className="font-display text-xl font-bold text-ink dark:text-white">
+              Course Overview
             </h2>
-            <dl className="mt-4 space-y-3 text-xs">
-              <div>
-                <dt className="text-ink/55 dark:text-cream/55">Delivery Mode</dt>
-                <dd className="mt-0.5 font-medium text-ink dark:text-white">
-                  {course.enrollmentInfo?.mode || "Online"}
+            <p className="mt-3 text-sm leading-relaxed text-ink/80 sm:text-base dark:text-cream/85">
+              {course.overview}
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-ink/12 bg-white p-6 shadow-xs sm:p-7 dark:border-mint/15 dark:bg-[#09232c]">
+            <h2 className="font-display text-xl font-bold text-ink dark:text-white">
+              Learning Objectives
+            </h2>
+            <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {(course.objectives || []).map((obj, idx) => (
+                <li
+                  key={idx}
+                  className="flex items-start gap-2.5 rounded-xl border border-ink/8 bg-cream/50 p-3.5 text-sm text-ink/85 dark:border-white/10 dark:bg-ink-deep/80 dark:text-cream/90"
+                >
+                  <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-mint/25 text-xs font-bold text-ink dark:text-mint">
+                    ✓
+                  </span>
+                  <span>{obj}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="rounded-2xl border border-ink/12 bg-white p-6 shadow-xs sm:p-7 dark:border-mint/15 dark:bg-[#09232c]">
+            <h2 className="font-display text-xl font-bold text-ink dark:text-white">
+              Course Curriculum
+            </h2>
+            <ol className="mt-4 space-y-2.5">
+              {(course.curriculum || []).map((item, idx) => (
+                <li
+                  key={idx}
+                  className="flex items-center gap-3 rounded-xl border border-ink/8 bg-cream/40 px-4 py-3 text-sm font-medium text-ink dark:border-white/10 dark:bg-ink-deep/80 dark:text-white"
+                >
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-ink text-xs font-bold text-mint dark:bg-mint dark:text-ink-deep">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div className="rounded-2xl border border-ink/12 bg-white p-6 shadow-xs sm:p-7 dark:border-mint/15 dark:bg-[#09232c]">
+            <h2 className="font-display text-xl font-bold text-ink dark:text-white">
+              Prerequisites
+            </h2>
+            <p className="mt-2.5 text-sm leading-relaxed text-ink/80 dark:text-cream/85">
+              {course.prerequisites || "No prior prerequisites required."}
+            </p>
+          </div>
+        </div>
+
+        {/* Right 4 Columns */}
+        <aside className="lg:col-span-4">
+          <div className="sticky top-24 rounded-3xl border border-mint/25 bg-[#071d26] p-6 text-white shadow-xl">
+            <span className="inline-block rounded-full bg-mint/15 px-3 py-1 text-xs font-semibold text-mint">
+              Enrollment Information
+            </span>
+            <h3 className="mt-3 font-display text-xl font-bold text-white">
+              Cohort & Schedule
+            </h3>
+
+            <dl className="mt-5 space-y-3 text-xs">
+              <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5">
+                <dt className="font-medium text-emerald-100/60">Delivery Mode</dt>
+                <dd className="mt-0.5 text-sm font-semibold text-white">
+                  {course.enrollmentInfo?.mode || "Online Live + Recorded"}
                 </dd>
               </div>
-              <div>
-                <dt className="text-ink/55 dark:text-cream/55">Schedule</dt>
-                <dd className="mt-0.5 font-medium text-ink dark:text-white">
+
+              <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5">
+                <dt className="font-medium text-emerald-100/60">Schedule</dt>
+                <dd className="mt-0.5 text-sm font-semibold text-white">
                   {course.enrollmentInfo?.schedule || "TBA"}
                 </dd>
               </div>
-              <div>
-                <dt className="text-ink/55 dark:text-cream/55">Cohort Start</dt>
-                <dd className="mt-0.5 font-medium text-ink dark:text-white">
-                  {course.enrollmentInfo?.cohortStart || "TBA"}
-                </dd>
+
+              <div className="grid grid-cols-2 gap-2.5">
+                <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5">
+                  <dt className="font-medium text-amber-200/75">Cohort Start</dt>
+                  <dd className="mt-0.5 text-xs font-bold text-white">
+                    {course.enrollmentInfo?.cohortStart || "TBA"}
+                  </dd>
+                </div>
+
+                <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5">
+                  <dt className="font-medium text-emerald-100/60">Program Fee</dt>
+                  <dd className="mt-0.5 text-xs font-bold text-[#6ee7b7]">
+                    {course.enrollmentInfo?.fee || "Free (Demo)"}
+                  </dd>
+                </div>
               </div>
-              <div>
-                <dt className="text-ink/55 dark:text-cream/55">Availability</dt>
-                <dd className="mt-0.5 font-medium text-ink dark:text-white">
+
+              <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5">
+                <dt className="font-medium text-emerald-100/60">Availability</dt>
+                <dd className="mt-0.5 text-sm font-semibold text-white">
                   {course.enrollmentInfo?.seats || "Open"}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-ink/55 dark:text-cream/55">Program Fee</dt>
-                <dd className="mt-0.5 font-medium text-ink dark:text-white">
-                  {course.enrollmentInfo?.fee || "Free"}
                 </dd>
               </div>
             </dl>
@@ -194,20 +248,29 @@ function CourseDetails() {
               type="button"
               disabled={isClosed}
               onClick={() => setEnrollOpen(true)}
-              className="mt-6 w-full rounded-xl bg-ink px-4 py-3 text-sm font-medium text-mint transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 dark:bg-mint dark:text-ink-deep"
+              className="group mt-6 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#6ee7b7] px-5 py-3.5 text-sm font-bold text-[#04151b] shadow-lg shadow-[#6ee7b7]/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#86efac] disabled:cursor-not-allowed disabled:opacity-40"
             >
-              {isClosed ? "Enrollment Closed" : "Enroll in This Course"}
+              <span>{isClosed ? "Enrollment Closed" : "Enroll Now"}</span>
+              {!isClosed && (
+                <span className="transition-transform duration-200 group-hover:translate-x-1">
+                  →
+                </span>
+              )}
             </button>
-          </aside>
-        </div>
+
+            <p className="mt-3 text-center text-[11px] leading-relaxed text-emerald-100/60">
+              Demonstration portal only — not an official YSSE application.
+            </p>
+          </div>
+        </aside>
       </div>
 
-      {enrollOpen && (
-        <EnrollmentModal
-          course={course}
-          onClose={() => setEnrollOpen(false)}
-        />
-      )}
+      {/* Inline Cinematic Unfurl Scroll Overlay with Pip Robot */}
+      <UnfurlEnrollmentModal
+        course={enrollOpen ? course : null}
+        courses={courses}
+        onClose={() => setEnrollOpen(false)}
+      />
     </section>
   );
 }
