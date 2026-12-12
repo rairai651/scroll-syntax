@@ -1,8 +1,8 @@
 import emailjs from "@emailjs/browser";
 
-const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+const SERVICE_ID = (import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_jjmhz0i");
+const TEMPLATE_ID = (import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_drh2yfs");
+const PUBLIC_KEY = (import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "81yH0ZjXKotkU_w12");
 
 export async function sendEnrollmentConfirmationEmail(enrollmentData) {
   const toEmail = enrollmentData.applicant?.email || enrollmentData.email;
