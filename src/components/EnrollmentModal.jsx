@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import PipCompanion from "./PipCompanion";
 import { submitEnrollment } from "../services/api";
+import { sendEnrollmentConfirmationEmail } from "../services/emailService";
 
 function EnrollmentModal({ course, onClose }) {
   const modalCardRef = useRef(null);
@@ -162,6 +163,7 @@ function EnrollmentModal({ course, onClose }) {
       };
       const saved = await submitEnrollment(payload);
       setSubmittedData(saved);
+      sendEnrollmentConfirmationEmail(saved).catch((err) => console.error("Email send failed:", err));
     } catch (err) {
       setSubmitError(
         err.message || "Could not submit enrollment. Make sure JSON Server is running."

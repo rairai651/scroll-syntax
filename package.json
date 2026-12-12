@@ -11,6 +11,7 @@
     "api": "json-server db.json --port 3000"
   },
   "dependencies": {
+    "@emailjs/browser": "^5.0.3",
     "@gsap/react": "^2.1.2",
     "@tailwindcss/vite": "^4.3.5",
     "gsap": "^3.15.1",

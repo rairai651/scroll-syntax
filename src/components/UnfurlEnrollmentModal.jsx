@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import gsap from "gsap";
 import FormInput from "./FormInput";
 import PipCompanion from "./PipCompanion";
+import { sendEnrollmentConfirmationEmail } from "../services/emailService";
 
 const EDUCATION_LEVELS = [
   "Higher Secondary (HSC / A-Levels)",
@@ -501,6 +502,7 @@ function UnfurlEnrollmentModal({ course, courses = [], onClose }) {
     }
 
     setConfirmedRecord(record);
+    sendEnrollmentConfirmationEmail(record).catch((err) => console.error("Email send failed:", err));
   };
 
   const errorCount = Object.values(errors).filter(Boolean).length;
